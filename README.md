@@ -11,7 +11,6 @@ access on the current anatomy while retaining global context and report history.
 
 - **Internal chest CT:** CA-F1 **0.3913**, a **52.0% relative improvement** over Reg2RG (0.2574).
 - **External chest CT:** CA-F1 **0.2928**, a **42.4% relative improvement** over CT-GRAPH (0.2056).
-- **Abdominal CT:** GREEN **0.3730** and RaTE **0.6546** on AMOS-MM, the highest scores in the reported comparison.
 
 These results are from the final submitted manuscript. The chest comparisons
 above use the strongest prior method by CA-F1 on each dataset.
@@ -64,84 +63,7 @@ restrict direct access to previous anatomy tokens during subsequent findings.
 
 ## Main results
 
-Clinical metrics from Tables 1–2 of the final submitted manuscript are shown
-below. Higher is better; **bold** marks the best score in each column. Baseline
-uses the same pretrained CT memory and query allocation but supplies all visual
-tokens in the initial prefix. CA metrics use reference-positive-count weighting
-across abnormality labels; CRG uses pooled label counts.
-
-### RadGenome-ChestCT
-
-| Method | CA-Precision | CA-Recall | CA-F1 | CRG | CT-FineBench |
-| :--- | ---: | ---: | ---: | ---: | ---: |
-| MedBLIP | 0.3153 | 0.1401 | 0.1812 | 0.3518 | 0.2095 |
-| M3D | 0.5139 | 0.1218 | 0.1850 | 0.3570 | 0.1532 |
-| Med3DVLM | 0.4933 | 0.0759 | 0.1249 | 0.3468 | 0.1050 |
-| RadFM | 0.4056 | 0.1202 | 0.1721 | 0.3537 | 0.1318 |
-| CT-CHAT | 0.3909 | 0.0385 | 0.0660 | 0.3401 | 0.0750 |
-| Reg2RG | 0.5257 | 0.1931 | 0.2574 | 0.3712 | 0.2241 |
-| CT-GRAPH | 0.5232 | 0.1514 | 0.2228 | 0.3641 | 0.1720 |
-| Baseline | 0.5711 | 0.2502 | 0.3269 | 0.3878 | 0.2756 |
-| SAIVR | **0.5791** | 0.2593 | 0.3417 | 0.3906 | 0.2699 |
-| **SAIVR + PAVR (ours)** | 0.4863 | **0.3435** | **0.3913** | **0.4021** | **0.3542** |
-
-### RAD-ChestCT (external evaluation)
-
-| Method | CA-Precision | CA-Recall | CA-F1 | CRG |
-| :--- | ---: | ---: | ---: | ---: |
-| MedBLIP | 0.4892 | 0.1112 | 0.1638 | 0.3480 |
-| M3D | 0.5875 | 0.1590 | 0.2269 | 0.3633 |
-| Med3DVLM | 0.6566 | 0.1412 | 0.1909 | 0.3606 |
-| RadFM | 0.4814 | 0.1238 | 0.1821 | 0.3499 |
-| CT-CHAT | 0.4713 | 0.0363 | 0.0646 | 0.3392 |
-| Reg2RG | 0.5069 | 0.0872 | 0.1196 | 0.3438 |
-| CT-GRAPH | 0.5469 | 0.1348 | 0.2056 | 0.3568 |
-| Baseline | 0.6459 | 0.1979 | 0.2650 | 0.3674 |
-| SAIVR | **0.6675** | 0.1852 | 0.2622 | 0.3677 |
-| **SAIVR + PAVR (ours)** | 0.5916 | **0.2139** | **0.2928** | **0.3683** |
-
-External evaluation uses the 16 matched abnormality labels. Reference reports
-are unavailable, so CT-FineBench and text-overlap metrics are not reported.
-
-### AMOS-MM
-
-| Method | GREEN | RaTE |
-| :--- | ---: | ---: |
-| MedBLIP | 0.2950 | 0.5991 |
-| M3D | 0.3168 | 0.6204 |
-| Med3DVLM | 0.1753 | 0.5273 |
-| RadFM | 0.3477 | 0.6378 |
-| CT-CHAT | 0.3125 | 0.6194 |
-| Baseline | 0.3675 | 0.6359 |
-| SAIVR | 0.3580 | 0.6472 |
-| **SAIVR + PAVR (ours)** | **0.3730** | **0.6546** |
-
-AMOS-MM uses separate training and evaluation. GREEN and RaTE average the
-chest, abdomen, and pelvis scores equally.
-
-On chest CT, PAVR improves recall with lower precision than SAIVR alone.
-Reg2RG and CT-CHAT retain higher text-overlap scores on RadGenome-ChestCT.
-
-![Figure 4: Clinical performance across anatomical regions and abnormality labels.](assets/figures/Figure_4.png)
-
-*Figure 4. Clinical performance by anatomical region (top) and abnormality label
-(bottom). CT-FineBench\* groups full-report question scores according to positive
-reference labels in each anatomical description; a question can contribute to
-multiple regions. It is not an independently scored section-report metric.
-Others combines breast, thyroid, bone, and trachea and bronchi; Device denotes
-medical material.*
-
-### Finding-level results
-
-| Method | Finding recovery ↑ | Finding omission ↓ | False negation ↓ |
-| :--- | ---: | ---: | ---: |
-| Reg2RG | 19.2% | 55.2% | 25.6% |
-| SAIVR | 27.5% | 48.6% | 23.9% |
-| **SAIVR + PAVR (ours)** | **38.3%** | **42.3%** | **19.0%** |
-
-These are automated text-level results for 5,358 reference-positive
-finding-existence questions from 1,383 examinations. Unclear cases remain in
-the denominator. See the [analysis code and input contract](docs/FINDING_ERRORS.md).
+![Table 1. Report-generation performance on RadGenome-ChestCT and RAD-ChestCT from the final submitted manuscript.](assets/figures/Table_1.png)
 
 ## Code
 
