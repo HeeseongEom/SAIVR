@@ -1,0 +1,30 @@
+{
+  "format_version": 1,
+  "cohort": "chest",
+  "base_llm": "meta-llama/Llama-3.1-8B-Instruct",
+  "biomedclip": "microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224",
+  "anatomies": [
+    "abdomen",
+    "bone",
+    "breast",
+    "esophagus",
+    "heart",
+    "lung",
+    "mediastinum",
+    "pleura",
+    "thyroid",
+    "trachea and bronchie"
+  ],
+  "global_queries": 4,
+  "anatomy_queries": 4,
+  "pavr": false,
+  "tag_parser": "token_suffix",
+  "max_slices": 256,
+  "max_new_tokens": 2048,
+  "precision": "mixed_fp32_fp16",
+  "lora": {
+    "r": 8,
+    "alpha": 32,
+    "dropout": 0.1
+  }
+}

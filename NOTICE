@@ -1,0 +1,13 @@
+SAIVR modular research implementation
+
+This release refactors the authors' research implementation derived from Reg2RG
+(https://github.com/zhi-xuan-chen/Reg2RG), licensed under Apache License 2.0.
+Modified December 2026: isolated CT memory/query readout, SAIVR model, PAVR
+mask/cache operations, checkpoint inference and finding-error analysis;
+removed experiment launchers and repository-specific dataset dependencies.
+The inherited Apache-2.0 license is included as LICENSE.
+
+The code does not include pretrained third-party weights, datasets, patient
+reports, figures with patient images, credentials, or proprietary fonts.
+External model/data terms are separate from this source-code license.
+See docs/DEPENDENCIES.md for upstream links and acknowledgements.

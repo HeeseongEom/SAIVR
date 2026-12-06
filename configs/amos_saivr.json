@@ -1,0 +1,23 @@
+{
+  "format_version": 1,
+  "cohort": "amos",
+  "base_llm": "meta-llama/Llama-3.1-8B-Instruct",
+  "biomedclip": "microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224",
+  "anatomies": [
+    "chest",
+    "abdomen",
+    "pelvis"
+  ],
+  "global_queries": 8,
+  "anatomy_queries": 8,
+  "pavr": false,
+  "tag_parser": "token_suffix",
+  "max_slices": 256,
+  "max_new_tokens": 1024,
+  "precision": "bfloat16",
+  "lora": {
+    "r": 8,
+    "alpha": 32,
+    "dropout": 0.1
+  }
+}
