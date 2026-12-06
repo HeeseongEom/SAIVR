@@ -41,7 +41,7 @@ the associated findings. Training uses reference tags; inference parses the
 generated tags online.
 
 <details>
-<summary><strong>SAIVR: anatomy-interleaved generation</strong></summary>
+<summary><strong>SAIVR: Structured Anatomy-Interleaved Report Generation</strong></summary>
 
 ![Two-stage learning and anatomy-interleaved visual referring.](assets/figures/Figure_2.png)
 
@@ -52,7 +52,7 @@ evicts their key–value cache entries during inference. The global visual prefi
 and preceding report text remain accessible.
 
 <details>
-<summary><strong>PAVR: attention masking and cache eviction</strong></summary>
+<summary><strong>PAVR: Previous Anatomy Visual Restriction</strong></summary>
 
 ![Previous-anatomy attention masking and cache eviction.](assets/figures/Figure_3.png)
 
