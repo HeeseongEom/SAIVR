@@ -82,3 +82,24 @@ def test_teacher_forcing_backprop_and_checkpoint_completeness(tmp_path):
     assert load_weights(model,path)['learned_tensors']==len(state)
     missing=next(k for k in state if k.startswith('memory.contextualizer.'));del state[missing];save_file(state,path)
     with pytest.raises(RuntimeError,match='missing='):load_weights(model,path)
+
+@pytest.mark.parametrize('prefix', ['memory.perceiver.', 'memory.compressor.', 'bridge.compressor.'])
+def test_perceiver_checkpoint_names_preserve_outputs(tmp_path, prefix):
+    from torch import nn
+    from safetensors.torch import save_file
+    from saivr import Perceiver
+    from saivr.checkpoints import load_weights
+    torch.manual_seed(12)
+    model=nn.Module()
+    model.memory=nn.Module()
+    model.memory.perceiver=Perceiver(dim=16,depth=2,num_heads=2)
+    queries, memory=torch.randn(1,4,16), torch.randn(1,12,16)
+    expected=model.memory.perceiver(queries,memory).detach()
+    state={prefix+k[len('memory.perceiver.'):]:v.detach().clone()
+           for k,v in model.state_dict().items()}
+    path=tmp_path/'saivr.safetensors'
+    save_file(state,path)
+    with torch.no_grad():
+        for parameter in model.parameters(): parameter.zero_()
+    assert load_weights(model,path)['learned_tensors']==len(state)
+    torch.testing.assert_close(model.memory.perceiver(queries,memory),expected,rtol=0,atol=0)

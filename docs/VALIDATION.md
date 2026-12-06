@@ -18,6 +18,11 @@ Validated against the original implementation on 2026-12-06:
   bitwise on synthetic 300-slice volumes, including 256-slice sampling and RAS orientation.
 - Both CLI help commands and the Python wheel build succeeded.
 
+After naming the shared readout `Perceiver`, all nine CPU tests passed.
+The three additional checkpoint cases verify identical outputs after loading
+the current names and both earlier research/release prefixes. The independent
+original CT-memory and readout comparison also remained bitwise identical.
+
 This is a packaging/parity check, not a new full-cohort benchmark or retraining.
 Tested software versions are pinned in requirements.txt and environment.yml.
 Private case IDs, raw reports and checkpoint paths are deliberately absent here.

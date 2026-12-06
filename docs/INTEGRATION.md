@@ -9,6 +9,12 @@ random contextualizer is not a replacement for that pretraining. For Stage 1,
 construct CTMemory with freeze_contextualizer=False and attach your own global
 readout/decoder loss. Stage-1 readout weights are not transferred to Stage 2.
 
+The shared readout is `saivr.perceiver.Perceiver`, also available as
+`from saivr import Perceiver`. `CTMemory.perceiver` uses query self-attention,
+cross-attention to CT memory, and feed-forward blocks. The checkpoint loader
+maps earlier `bridge.compressor.*` and `memory.compressor.*` weights to
+`memory.perceiver.*`; this changes names only, not the computation.
+
 For forward(), provide:
 
 - `input_ids`: (B,T), with Kg reserved image-pad slots in the prompt and Ka

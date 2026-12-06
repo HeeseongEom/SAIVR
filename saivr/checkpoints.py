@@ -10,10 +10,15 @@ from .visual import CTMemory, BiomedCLIPPatchEncoder
 BASE_PREFIXES = ('decoder.', 'memory.patch_encoder.')
 
 def map_legacy_key(key):
+    """Normalize research and earlier release names to the public Perceiver API."""
     if key == 'shared_query': return 'global_queries'
     if key == 'region_queries': return 'anatomy_queries'
     for old, new in [('lang_model.', 'decoder.'), ('bridge.', 'memory.')]:
-        if key.startswith(old): return new + key[len(old):]
+        if key.startswith(old):
+            key = new + key[len(old):]
+            break
+    if key.startswith('memory.compressor.'):
+        key = 'memory.perceiver.' + key[len('memory.compressor.'):]
     return key
 
 def is_release_weight(key):

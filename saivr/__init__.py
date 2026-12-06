@@ -4,5 +4,6 @@
 __version__ = '0.1.0'
 from .model import SAIVRModel, CHEST_ANATOMIES, AMOS_ANATOMIES
 from .visual import CTMemory, BiomedCLIPPatchEncoder
+from .perceiver import Perceiver
 from .pavr import PAVR, VisualBlock
-__all__ = ['SAIVRModel', 'CTMemory', 'BiomedCLIPPatchEncoder', 'PAVR', 'VisualBlock', 'CHEST_ANATOMIES', 'AMOS_ANATOMIES']
+__all__ = ['SAIVRModel', 'CTMemory', 'BiomedCLIPPatchEncoder', 'Perceiver', 'PAVR', 'VisualBlock', 'CHEST_ANATOMIES', 'AMOS_ANATOMIES']

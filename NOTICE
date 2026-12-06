@@ -7,7 +7,10 @@ mask/cache operations, checkpoint inference and finding-error analysis;
 removed experiment launchers and repository-specific dataset dependencies.
 The inherited Apache-2.0 license is included as LICENSE.
 
-The code does not include pretrained third-party weights, datasets, patient
-reports, figures with patient images, credentials, or proprietary fonts.
+The implementation does not include pretrained third-party weights, datasets,
+raw patient reports or scans, credentials, or proprietary fonts.
+Selected figures from the authors' final submitted manuscript are included
+under assets/figures for the research overview. The assets/demo directory
+contains an edited presentation of an earlier saved-report demonstration.
 External model/data terms are separate from this source-code license.
 See docs/DEPENDENCIES.md for upstream links and acknowledgements.
