@@ -18,24 +18,23 @@ above use the strongest prior method by CA-F1 on each dataset.
 
 ## Demo
 
-![Anatomy-wise report generation: CT input and successive anatomical findings.](assets/demo/saivr_report_generation.gif)
+![Anatomy-wise report generation: CT with anatomical mask overlays and successive anatomical findings.](assets/demo/saivr_report_generation.gif)
 
-[Download the MP4](assets/demo/saivr_report_generation.mp4)
-
-A 31-second playback of the saved report from our earlier demonstration,
-with its original wording and anatomy order. CT views are representative
-slices, and the display timing is adjusted for readability; this is not a
-recording of live inference or a latency measurement.
+A 20-second playback of the saved report from our earlier demonstration,
+with its original wording and anatomy order. Each representative CT slice
+shows the corresponding anatomical segmentation mask as a display guide;
+these masks are neither model inputs nor predicted localizations.
+Playback timing is illustrative, not measured inference latency.
 
 ## Abstract
 
-Automated radiology report generation has emerged as a promising approach to reducing radiologists' workload. However, 3D computed tomography (CT) reporting remains challenging, as clinically relevant evidence spans hundreds of slices and anatomical regions and must be translated into accurate findings.
-
-We propose Structured Anatomy-Interleaved Visual Referring (SAIVR), a framework that introduces an architectural inductive bias toward evidence–finding correspondence by interleaving anatomy-specific visual tokens with corresponding findings. SAIVR first pretrains fine-grained visual semantics in a CT memory space, and then interleaves explicitly referable visual evidence by extracting and inserting the corresponding anatomy tokens from this memory before generating each anatomical finding.
-
-To strengthen current-region visual referring, we further introduce Previous-Anatomy Visual Restriction (PAVR), which masks attention to earlier anatomy tokens during training and evicts their key–value cache entries during inference, preserving global visual context and report history.
-
-We evaluate SAIVR and PAVR on RadGenome-ChestCT, external RAD-ChestCT, and abdomen-focused AMOS-MM. On RadGenome-ChestCT, SAIVR and SAIVR with PAVR improve clinical accuracy F1 (CA-F1) from 0.2574 for the strongest prior method to 0.3417 (+32.8%) and 0.3913 (+52.0%), respectively, with higher CRG and CT-FineBench scores. On external RAD-ChestCT, SAIVR with PAVR improves CA-F1 from 0.2056 for the strongest prior method to 0.2928 (+42.4%), supporting generalizability, while abdominal evaluation supports applicability beyond chest CT. Further analyses show that PAVR reduces finding omissions and false negations while enhancing mean anatomical selectivity, suggesting that stronger visual referring contributes to improved clinical performance.
+> Automated radiology report generation has emerged as a promising approach to reducing radiologists' workload. However, 3D computed tomography (CT) reporting remains challenging, as clinically relevant evidence spans hundreds of slices and anatomical regions and must be translated into accurate findings.
+>
+> We propose **Structured Anatomy-Interleaved Visual Referring (SAIVR)**, a framework that introduces an architectural inductive bias toward evidence–finding correspondence by interleaving anatomy-specific visual tokens with corresponding findings. SAIVR first pretrains fine-grained visual semantics in a CT memory space, and then interleaves explicitly referable visual evidence by extracting and inserting the corresponding anatomy tokens from this memory before generating each anatomical finding.
+>
+> To strengthen current-region visual referring, we further introduce **Previous-Anatomy Visual Restriction (PAVR)**, which masks attention to earlier anatomy tokens during training and evicts their key–value cache entries during inference, preserving global visual context and report history.
+>
+> We evaluate SAIVR and PAVR on RadGenome-ChestCT, external RAD-ChestCT, and abdomen-focused AMOS-MM. On RadGenome-ChestCT, SAIVR and SAIVR with PAVR improve clinical accuracy F1 (CA-F1) from 0.2574 for the strongest prior method to 0.3417 (+32.8%) and 0.3913 (+52.0%), respectively, with higher CRG and CT-FineBench scores. On external RAD-ChestCT, SAIVR with PAVR improves CA-F1 from 0.2056 for the strongest prior method to 0.2928 (+42.4%), supporting generalizability, while abdominal evaluation supports applicability beyond chest CT. Further analyses show that PAVR reduces finding omissions and false negations while enhancing mean anatomical selectivity, suggesting that stronger visual referring contributes to improved clinical performance.
 
 ## Method
 
