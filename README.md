@@ -18,13 +18,12 @@ above use the strongest prior method by CA-F1 on each dataset.
 
 ## Demo
 
-![Anatomy-wise report generation: CT with anatomical mask overlays and successive anatomical findings.](assets/demo/saivr_report_generation.gif)
+![Query selection, visual-token extraction, and report generation.](assets/demo/saivr_report_generation.gif)
 
-A 20-second playback of the saved report from our earlier demonstration,
-with its original wording and anatomy order. Each representative CT slice
-shows the corresponding anatomical segmentation mask as a display guide;
-these masks are neither model inputs nor predicted localizations.
-Playback timing is illustrative, not measured inference latency.
+A 13-second playback with the original saved report text and anatomy order.
+Query selection and token flow are schematic; anatomical masks are display
+guides, not model inputs or predicted localizations. Playback timing does not
+represent inference latency.
 
 ## Abstract
 
