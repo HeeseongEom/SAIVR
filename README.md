@@ -18,12 +18,14 @@ above use the strongest prior method by CA-F1 on each dataset.
 
 ## Demo
 
-![Query selection, visual-token extraction, and report generation.](assets/demo/saivr_report_generation.gif)
+![Colored vertical anatomy queries, persistent global context, and report generation with synchronized axial and sagittal CT views.](assets/demo/saivr_report_generation.gif)
 
 A 13-second playback with the original saved report text and anatomy order.
-Query selection and token flow are schematic; anatomical masks are display
-guides, not model inputs or predicted localizations. Playback timing does not
-represent inference latency.
+Following Figure 2, the schematic uses striped learnable queries and solid
+visual tokens, with a persistent global connection. Each anatomical segment shows an illustrative
+superior-to-inferior CT sweep; the narrow sagittal view marks the current slice.
+Query flow and playback timing are schematic. Anatomical masks are display
+guides, not model inputs or predicted localizations.
 
 ## Abstract
 
