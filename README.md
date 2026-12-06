@@ -18,14 +18,7 @@ above use the strongest prior method by CA-F1 on each dataset.
 
 ## Demo
 
-![Colored vertical anatomy queries, persistent global context, and report generation with synchronized axial and sagittal CT views.](assets/demo/saivr_report_generation.gif)
-
-A 13-second playback with the original saved report text and anatomy order.
-Following Figure 2, the schematic uses striped learnable queries and solid
-visual tokens, with a persistent global connection. Each anatomical segment shows an illustrative
-superior-to-inferior CT sweep; the narrow sagittal view marks the current slice.
-Query flow and playback timing are schematic. Anatomical masks are display
-guides, not model inputs or predicted localizations.
+![SAIVR report generation demo.](assets/demo/saivr_report_generation.gif)
 
 ## Abstract
 
@@ -47,19 +40,21 @@ selects the corresponding queries, whose visual tokens are inserted before
 the associated findings. Training uses reference tags; inference parses the
 generated tags online.
 
-![Figure 2: Two-stage CT-memory pretraining and anatomy-interleaved report generation.](assets/figures/Figure_2.png)
+<details>
+<summary><strong>SAIVR: anatomy-interleaved generation</strong></summary>
 
-*Figure 2. Two-stage learning and anatomy-interleaved visual referring, reproduced
-from the final submitted manuscript.*
+![Two-stage learning and anatomy-interleaved visual referring.](assets/figures/Figure_2.png)
+
+</details>
 
 **PAVR** masks attention to previous anatomy-token blocks during training and
 evicts their key–value cache entries during inference. The global visual prefix
 and preceding report text remain accessible.
 
 <details>
-<summary><strong>Figure 3: PAVR training mask and inference-time KV-cache eviction</strong></summary>
+<summary><strong>PAVR: attention masking and cache eviction</strong></summary>
 
-![Figure 3: PAVR attention masking and cache eviction.](assets/figures/Figure_3.png)
+![Previous-anatomy attention masking and cache eviction.](assets/figures/Figure_3.png)
 
 Training-time masking starts at the first token of the next anatomy tag;
 inference-time eviction occurs after the complete tag is recognized. Both
@@ -152,9 +147,8 @@ the denominator. See the [analysis code and input contract](docs/FINDING_ERRORS.
 
 Reusable SAIVR model code and PAVR mask/cache utilities are provided as modules.
 The package includes CT memory, the shared Perceiver, global/anatomy queries,
-teacher-forced model forward, and online tag routing. Supply your own training
-data preparation, loader, optimizer, and training loop. Dataset-facing inference
-from the separately released checkpoints is supported below.
+teacher-forced model forward, and online tag routing. Checkpoint inference
+supports RadGenome-ChestCT, RAD-ChestCT, and AMOS-MM.
 
 ## Install
 
@@ -174,10 +168,10 @@ DeepSpeed installation is needed for checkpoint inference.
 ```python
 from saivr import SAIVRModel, CTMemory, BiomedCLIPPatchEncoder, PAVR, VisualBlock
 
-# Construct your own tokenizer, decoder (optionally LoRA-adapted) and ViT trunk.
+# Initialize with the pretrained visual encoder, decoder, and tokenizer.
 memory = CTMemory(BiomedCLIPPatchEncoder(biomedclip_trunk))
 model = SAIVRModel(decoder, tokenizer, memory, pavr=True)
-# batch is your own interleaved tensor batch, not a shipped dataset/loader.
+# Teacher-forced forward on an interleaved tensor batch.
 output = model(**batch)
 output.loss.backward()
 ```
@@ -192,6 +186,12 @@ Two chest checkpoints (SAIVR and SAIVR+PAVR) and two AMOS checkpoints are suppor
 Weights will be distributed separately; this source release contains no weights.
 Each bundle has `config.json` and `saivr.safetensors`; download the Llama base
 model separately. The same chest bundle supports RadGenome and RAD-ChestCT.
+
+Download the datasets from the official [RadGenome-ChestCT](https://huggingface.co/datasets/RadGenome/RadGenome-ChestCT),
+[RAD-ChestCT](https://zenodo.org/records/6406114), or
+[AMOS-MM](https://era-ai-biomed.github.io/amos/dataset.html) releases and prepare
+them locally. Set `--data-root` to the corresponding scan directory; use a
+manifest to select the evaluation partition as described below.
 
 ```bash
 saivr-infer --checkpoint checkpoints/chest_saivr_pavr \
