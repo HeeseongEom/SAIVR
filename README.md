@@ -2,6 +2,8 @@
 
 **Structured Anatomy-Interleaved Visual Referring for 3D CT Report Generation**
 
+**Keywords:** Radiology Report Generation · CT · 3D Vision Language Model · Interleaved Generation
+
 Reusable SAIVR model code and **Previous-Anatomy Visual Restriction (PAVR)**.
 The package supplies CT memory, global/anatomy query readout, teacher-forced
 model forward, online tag routing and PAVR mask/cache utilities. You supply
@@ -103,9 +105,23 @@ See [release validation](docs/VALIDATION.md) for the tested contracts and limits
 
 ## Acknowledgements and license
 
-We sincerely thank **Reg2RG**, **RadFM**, **BiomedCLIP**, **Llama**, and the
-CT-RATE/RadGenome-ChestCT, RAD-ChestCT and AMOS-MM teams, as well as the
-CT-FineBench authors and the open-source libraries that made this work possible.
+Our implementation builds on [Reg2RG](https://github.com/zhi-xuan-chen/Reg2RG).
+We thank its authors for releasing their code, and the teams behind
+[BiomedCLIP](https://huggingface.co/microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224)
+and [Llama 3.1](https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct)
+for the pretrained models used by SAIVR.
+
+We also thank the authors of [RadFM](https://github.com/chaoyi-wu/RadFM),
+the curators of [CT-RATE](https://huggingface.co/datasets/ibrahimhamamci/CT-RATE),
+[RadGenome-ChestCT](https://huggingface.co/datasets/RadGenome/RadGenome-ChestCT),
+[RAD-ChestCT](https://zenodo.org/records/6406114), and
+[AMOS-MM](https://era-ai-biomed.github.io/amos/dataset.html), and the developers
+of the open-source libraries that support this work. Our supplementary
+finding-error analysis uses extracted answers from
+[CT-FineBench](https://aclanthology.org/2026.acl-long.2038/), whose
+[QA benchmark](https://huggingface.co/datasets/csyrf/CT-FineBench) is distributed
+by its authors.
+
 See [NOTICE](NOTICE), [LICENSE](LICENSE), and [upstream asset details](docs/DEPENDENCIES.md).
 The source code is Apache-2.0. Datasets and pretrained/checkpoint weights have
 separate conditions; no rights to them are granted by the source-code license.

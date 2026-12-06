@@ -14,6 +14,11 @@ authors for the evaluation framework used by the downstream error analysis.
 - [Llama 3.1 model card and license](https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct):
   obtain the base weights under Meta's terms and any access requirements.
   Built with Llama. Source code's Apache license does not relicense Llama weights.
+- [CT-FineBench paper](https://aclanthology.org/2026.acl-long.2038/) and
+  [official QA release](https://huggingface.co/datasets/csyrf/CT-FineBench):
+  Yuan et al., ACL 2026. The QA release is marked Apache-2.0. SAIVR's
+  finding-error rules use saved extracted answers and candidate report text;
+  the benchmark QA files and original CT/report datasets are not bundled.
 - [RadGenome-ChestCT](https://huggingface.co/datasets/RadGenome/RadGenome-ChestCT),
   [CT-RATE](https://huggingface.co/datasets/ibrahimhamamci/CT-RATE),
   [RAD-ChestCT](https://zenodo.org/records/6406114),
