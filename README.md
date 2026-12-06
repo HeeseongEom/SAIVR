@@ -2,8 +2,6 @@
 
 **Structured Anatomy-Interleaved Visual Referring for 3D CT Report Generation**
 
-**Keywords:** Radiology Report Generation · CT · 3D Vision Language Model · Interleaved Generation
-
 Reusable SAIVR model code and **Previous-Anatomy Visual Restriction (PAVR)**.
 The package supplies CT memory, global/anatomy query readout, teacher-forced
 model forward, online tag routing and PAVR mask/cache utilities. You supply
